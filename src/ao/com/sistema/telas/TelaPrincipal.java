@@ -202,7 +202,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private void btnFuncionarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnFuncionarioMouseClicked
         // TODO add your handling code here:
         janela.removeAll();
-        TelaPrincipalFuncionario funcionario = new TelaPrincipalFuncionario();
+        TelaPrincipalUsuario funcionario = new TelaPrincipalUsuario();
         funcionario.setVisible(true);
         janela.add(funcionario);
 
