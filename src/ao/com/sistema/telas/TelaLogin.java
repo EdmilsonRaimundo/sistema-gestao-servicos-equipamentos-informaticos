@@ -9,7 +9,6 @@ import javax.swing.JOptionPane;
  * @author user
  */
 public class TelaLogin extends javax.swing.JFrame {
-
     Connection conexao = null;
     PreparedStatement pst = null;
     ResultSet rs = null;
@@ -18,14 +17,14 @@ public class TelaLogin extends javax.swing.JFrame {
      * Creates new form TelaLogin
      */
     public void logar() {
-        String sql = "select * from usuario where login=? and senha=?";
+        String sql = "select * from usuario where senha=?";
         try {
             //as linhas abaixo preparam consulta ao banco em funcao do que foi digitado nas caixas de texto.
             //o ? é substituido pelo conteudo das variaveis 
             pst = conexao.prepareStatement(sql);
             pst.setString(1, txtUsuario.getText());
             String captura = new String(txtSenha.getPassword());
-            pst.setString(2, captura);
+            pst.setString(1, captura);
             //a linha abaixo executa a query
             rs = pst.executeQuery();
             //se existir usuario e senha correspondente
@@ -82,7 +81,6 @@ public class TelaLogin extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtUsuario.setBackground(new java.awt.Color(255, 255, 255));
         txtUsuario.setFont(new java.awt.Font("JetBrains Mono", 0, 12)); // NOI18N
         txtUsuario.setBorder(null);
         txtUsuario.addActionListener(new java.awt.event.ActionListener() {
@@ -91,7 +89,6 @@ public class TelaLogin extends javax.swing.JFrame {
             }
         });
 
-        txtSenha.setBackground(new java.awt.Color(255, 255, 255));
         txtSenha.setFont(new java.awt.Font("JetBrains Mono", 0, 12)); // NOI18N
         txtSenha.setBorder(null);
 
@@ -101,8 +98,10 @@ public class TelaLogin extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(0, 100, 173));
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ao/com/sistema/icones/icons8-user-30.png"))); // NOI18N
 
+        jSeparator1.setBackground(new java.awt.Color(0, 72, 188));
         jSeparator1.setForeground(new java.awt.Color(0, 72, 188));
 
+        jSeparator2.setBackground(new java.awt.Color(0, 72, 188));
         jSeparator2.setForeground(new java.awt.Color(0, 72, 188));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ao/com/sistema/icones/icons8-change-user-70.png"))); // NOI18N
@@ -131,6 +130,11 @@ public class TelaLogin extends javax.swing.JFrame {
         );
 
         btnSair.setBackground(new java.awt.Color(0, 72, 188));
+        btnSair.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnSairMouseClicked(evt);
+            }
+        });
 
         jLabel7.setFont(new java.awt.Font("JetBrains Mono", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
@@ -272,6 +276,11 @@ public class TelaLogin extends javax.swing.JFrame {
         // TODO add your handling code here:
         logar();
     }//GEN-LAST:event_btnEntrarMouseClicked
+
+    private void btnSairMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSairMouseClicked
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_btnSairMouseClicked
 
     /**
      * @param args the command line arguments
