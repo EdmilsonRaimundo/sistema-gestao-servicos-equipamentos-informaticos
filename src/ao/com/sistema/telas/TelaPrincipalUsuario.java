@@ -41,11 +41,7 @@ public class TelaPrincipalUsuario extends javax.swing.JInternalFrame {
                 cboPerfilUsuario.setSelectedItem(rs.getString(6));
             } else {
                 JOptionPane.showMessageDialog(null, "Usuário não encontrado");
-                txtNomeUsuario.setText(null);
-                txtTelefoneUsuario.setText(null);
-                txtSenhaUsuario.setText(null);
-                txtLoginUsuario.setText(null);
-                cboPerfilUsuario.setSelectedItem(null);
+                limpar();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -70,12 +66,7 @@ public class TelaPrincipalUsuario extends javax.swing.JInternalFrame {
                 int adicionado = pst.executeUpdate();
                 if (adicionado > 0) {
                     JOptionPane.showMessageDialog(null, "Usuário adicioando com sucesso!");
-                    txtIdUsusario.setText(null);
-                    txtNomeUsuario.setText(null);
-                    txtTelefoneUsuario.setText(null);
-                    txtSenhaUsuario.setText(null);
-                    txtLoginUsuario.setText(null);
-                    cboPerfilUsuario.setSelectedItem(null);
+                    limpar();
                 }
             }
         } catch (Exception e) {
@@ -101,12 +92,7 @@ public class TelaPrincipalUsuario extends javax.swing.JInternalFrame {
                 int adicionado = pst.executeUpdate();
                 if (adicionado > 0) {
                     JOptionPane.showMessageDialog(null, "Usuário adicioando com sucesso!");
-                    txtIdUsusario.setText(null);
-                    txtNomeUsuario.setText(null);
-                    txtTelefoneUsuario.setText(null);
-                    txtSenhaUsuario.setText(null);
-                    txtLoginUsuario.setText(null);
-                    cboPerfilUsuario.setSelectedItem(null);
+                    limpar();
                 }
             }
         } catch (Exception e) {
@@ -125,17 +111,22 @@ public class TelaPrincipalUsuario extends javax.swing.JInternalFrame {
                 int apagado = pst.executeUpdate();
                 if (apagado > 0) {
                     JOptionPane.showMessageDialog(null, "Usuário removido com sucesso.");
-                    txtIdUsusario.setText(null);
-                    txtNomeUsuario.setText(null);
-                    txtTelefoneUsuario.setText(null);
-                    txtSenhaUsuario.setText(null);
-                    txtLoginUsuario.setText(null);
-                    cboPerfilUsuario.setSelectedItem(null);
+                    limpar();
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, e);
             }
         }
+    }
+    //método para limpar os campos
+
+    public void limpar() {
+        txtIdUsusario.setText(null);
+        txtNomeUsuario.setText(null);
+        txtTelefoneUsuario.setText(null);
+        txtSenhaUsuario.setText(null);
+        txtLoginUsuario.setText(null);
+        cboPerfilUsuario.setSelectedItem(null);
     }
 
     /**
